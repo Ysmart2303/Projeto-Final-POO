@@ -51,24 +51,41 @@ class GerenciadorFinanceiro:
 
     def carregar_transacoes(self):
 
+        self.transacoes = []
+
         try:
 
             with open("transacoes.json", "r", encoding = "utf-8") as arquivo:
-
                 dados = json.load(arquivo)
 
             for item in dados:
 
-                transacao = Transacao(
-                    item["descricao"],
-                    item["valor"],
-                    item["tipo"]
-                )
+                try:
 
-                self.adicionar_transacao(transacao)
+                    valor = float(item["valor"])
+
+                    transacao = Transacao(
+                        item["descricao"],
+                        valor,
+                        item["tipo"]
+                    )
+
+                    self.adicionar_transacao(transacao)
+
+                except KeyError:
+                    print("Transação ignorada: faltam informações.")
+                    continue
+
+                except ValueError:
+                    print("Transação ignorada: valor inválido.")
+                    continue
 
         except FileNotFoundError:
             print("Arquivo de transações não encontrado.")
+
+        except json.JSONDecodeError:
+            print("O arquivo JSON está vazio ou inválido.")
+            self.transacoes = []   
 
     def adicionar_transacao(self, transacao):
         self.transacoes.append(transacao)

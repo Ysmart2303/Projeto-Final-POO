@@ -1,12 +1,12 @@
 [
     {
-        "descricao": "Pé de meia",
-        "valor": 88.0,
-        "tipo": "Receita"
+        "descricao": "Almoço",
+        "valor": "vinte e cinco",
+        "tipo": "saida"
     },
     {
-        "descricao": "teste",
-        "valor": 50.0,
-        "tipo": "Despesa"
+        "descricao": "Salário",
+        "valor": 1500,
+        "tipo": "entrada"
     }
 ]

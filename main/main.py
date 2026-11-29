@@ -1,3 +1,4 @@
+
 import tkinter as tk
 from tkinter import ttk
 from tkinter import messagebox
@@ -6,13 +7,17 @@ import transacao as tsc
 
 aba = tk.Tk()
 aba.title("Gerenciador Financeiro")
-aba.geometry("500x450")
-aba.minsize(300, 250)
+aba.geometry("600x500")
+aba.minsize(360, 250)
 aba.configure(bg = "#F0F2F5")
+
 
 # CRIACAO DO GERENCIADOR
 
 gerenciador = tsc.GerenciadorFinanceiro()
+
+
+# ADICIONAR TRANSACAO
 
 def adicionar_transacao():
 
@@ -22,22 +27,32 @@ def adicionar_transacao():
     tipo = combo_tipo.get()
 
     if not descricao or not valor or not tipo:
-        messagebox.showerror("Erro na criação de cadastro", "Preencha todos os campos!")
+        messagebox.showerror(
+            "Erro na criação de cadastro",
+            "Preencha todos os campos!"
+        )
         return
 
     try:
         valor = float(valor.replace(",", "."))
     except ValueError:
-        messagebox.showerror("Erro", "Digite um valor numérico válido!")
+        messagebox.showerror(
+            "Erro",
+            "Digite um valor numérico válido!"
+        )
         return
 
     if valor <= 0:
-        messagebox.showerror("Erro", "O valor deve ser maior que zero!")
+        messagebox.showerror(
+            "Erro",
+            "O valor deve ser maior que zero!"
+        )
         return
 
-    # COLOCANDO AS TRANSACOES NA LISTA
+    # CRIAR E ADICIONAR TRANSACAO
     nova_transacao = tsc.Transacao(descricao, valor, tipo)
     gerenciador.adicionar_transacao(nova_transacao)
+
     atualizar_tela()
     atualizar_resumo()
 
@@ -45,6 +60,7 @@ def adicionar_transacao():
     entrada_descricao.delete(0, tk.END)
     entrada_valor.delete(0, tk.END)
     combo_tipo.set("")
+
 
 # ALTERAR TRANSACAO
 
@@ -59,19 +75,19 @@ def alterar_valor():
         )
         return
 
+    # RECUPERAR DADOS DA LINHA
     dados = tabela.item(selecao[0])
     valores = dados["values"]
 
     for transacao in gerenciador.transacoes:
 
-        # RECUPERA OS DADOS 
         if (
             transacao.get_descricao() == valores[0]
             and transacao.get_valor() == float(valores[1])
             and transacao.get_tipo() == valores[2]
         ):
 
-            # CANTO PARA ALTERAR O VALOR
+            # SOLICITAR NOVO VALOR
             novo_valor = simpledialog.askfloat(
                 "Alterar valor",
                 "Digite o novo valor:"
@@ -94,7 +110,7 @@ def alterar_valor():
     atualizar_resumo()
 
 
-# APAGAR TRANSACAO
+# EXCLUIR TRANSACAO
 
 def excluir_transacao():
 
@@ -108,12 +124,10 @@ def excluir_transacao():
         return
 
     # RECUPERAR DADOS DA LINHA
-
     dados = tabela.item(selecao[0])
     valores = dados["values"]
 
-    # ENCONTRAR E EXCLUIR A TRANSAÇÃO
-
+    # ENCONTRAR E EXCLUIR A TRANSACAO
     for transacao in gerenciador.transacoes:
 
         if (
@@ -126,9 +140,9 @@ def excluir_transacao():
             break
 
     # ATUALIZAR INTERFACE
-
     atualizar_tela()
     atualizar_resumo()
+
 
 # ESTILO DA TABELA
 
@@ -148,7 +162,8 @@ estilo.configure(
     rowheight = 28
 )
 
-# TÍTULO
+
+# TITULO
 
 titulo = tk.Label(
     aba,
@@ -157,7 +172,9 @@ titulo = tk.Label(
     bg = "#F0F2F5",
     fg = "#263B5E"
 )
+
 titulo.pack(pady = 5)
+
 
 # CAMPOS
 
@@ -167,7 +184,11 @@ frame_campos = tk.Frame(
     padx = 20,
     pady = 12
 )
-frame_campos.pack(fill = "x", padx = 20)
+
+frame_campos.pack(
+    fill = "x",
+    padx = 20
+)
 
 tk.Label(
     frame_campos,
@@ -181,7 +202,11 @@ entrada_descricao = tk.Entry(
     width = 40,
     font = ("Arial", 10)
 )
-entrada_descricao.pack(fill = "x", pady = 4)
+
+entrada_descricao.pack(
+    fill = "x",
+    pady = 4
+)
 
 tk.Label(
     frame_campos,
@@ -195,7 +220,11 @@ entrada_valor = tk.Entry(
     width = 40,
     font = ("Arial", 10)
 )
-entrada_valor.pack(fill = "x", pady = 4)
+
+entrada_valor.pack(
+    fill = "x",
+    pady = 4
+)
 
 tk.Label(
     frame_campos,
@@ -210,15 +239,30 @@ combo_tipo = ttk.Combobox(
     state = "readonly",
     width = 37
 )
-combo_tipo.pack(fill = "x", pady = 4)
 
-# BOTÕES
+combo_tipo.pack(
+    fill = "x",
+    pady = 4
+)
 
-frame_botoes = tk.Frame(aba, bg = "#F0F2F5")
-frame_botoes.pack(fill = "x", padx = 20, pady = 12)
+
+# BOTOES
+
+frame_botoes = tk.Frame(
+    aba,
+    bg = "#F0F2F5"
+)
+
+frame_botoes.pack(
+    fill = "x",
+    padx = 20,
+    pady = 12
+)
+
 frame_botoes.columnconfigure(0, weight = 1)
 frame_botoes.columnconfigure(1, weight = 1)
 frame_botoes.columnconfigure(2, weight = 1)
+
 
 botao_adicionar = tk.Button(
     frame_botoes,
@@ -228,9 +272,11 @@ botao_adicionar = tk.Button(
     font = ("Arial", 9, "bold"),
     command = adicionar_transacao
 )
+
 botao_adicionar.grid(
     row = 0, column = 0, sticky = "ew", padx = 5
 )
+
 
 botao_alterar = tk.Button(
     frame_botoes,
@@ -240,9 +286,11 @@ botao_alterar = tk.Button(
     font = ("Arial", 9, "bold"),
     command = alterar_valor
 )
+
 botao_alterar.grid(
     row = 0, column = 1, sticky = "ew", padx = 5
 )
+
 
 botao_excluir = tk.Button(
     frame_botoes,
@@ -252,14 +300,21 @@ botao_excluir = tk.Button(
     font = ("Arial", 9, "bold"),
     command = excluir_transacao
 )
+
 botao_excluir.grid(
     row = 0, column = 2, sticky = "ew", padx = 5
 )
 
+
 # TABELA
 
 frame_tabela = tk.Frame(aba)
-frame_tabela.pack(fill = "x", padx = 20, pady = 10)
+
+frame_tabela.pack(
+    fill = "x",
+    padx = 20,
+    pady = 10
+)
 
 tabela = ttk.Treeview(
     frame_tabela,
@@ -268,7 +323,8 @@ tabela = ttk.Treeview(
     height = 1
 )
 
-# CONFIGURAÇÃO DAS COLUNAS
+
+# CONFIGURACAO DAS COLUNAS
 
 tabela.heading("descricao", text = "Descrição")
 tabela.heading("valor", text = "Valor")
@@ -278,6 +334,7 @@ tabela.column("descricao", width = 200)
 tabela.column("valor", width = 150)
 tabela.column("tipo", width = 150)
 
+
 # BARRA DE ROLAGEM
 
 scroll = ttk.Scrollbar(
@@ -286,12 +343,24 @@ scroll = ttk.Scrollbar(
     command = tabela.yview
 )
 
-tabela.configure(yscrollcommand = scroll.set)
+tabela.configure(
+    yscrollcommand = scroll.set
+)
+
 
 # POSICIONAMENTO
 
-tabela.pack(side = "left", fill = "x", expand = True)
-scroll.pack(side = "right", fill = "y")
+tabela.pack(
+    side = "left",
+    fill = "x",
+    expand = True
+)
+
+scroll.pack(
+    side = "right",
+    fill = "y"
+)
+
 
 # AJUSTAR ALTURA DA TABELA
 
@@ -306,8 +375,7 @@ def ajustar_altura_tabela():
     tabela.configure(height = nova_altura)
 
 
-
-# ATUALIZAR TABELA APOS ADD VALORES
+# ATUALIZAR TABELA
 
 def atualizar_tela():
 
@@ -327,6 +395,7 @@ def atualizar_tela():
 
     ajustar_altura_tabela()
 
+
 # ROLAGEM DA TABELA PELO MOUSE
 
 def rolar_tabela(event):
@@ -341,7 +410,8 @@ tabela.bind("<MouseWheel>", rolar_tabela)
 
 # RESUMO FINANCEIRO
 
-# FRAME PARA OS CARDS
+# FRAME DOS CARDS
+
 frame_cards = tk.Frame(
     aba,
     bg = "#F0F2F5"
@@ -353,122 +423,140 @@ frame_cards.pack(
     pady = 10
 )
 
-frame_cards.columnconfigure(0, weight = 1)
-frame_cards.columnconfigure(1, weight = 1)
-frame_cards.columnconfigure(2, weight = 1)
+for coluna in range(3):
+    frame_cards.columnconfigure(coluna, weight = 1)
 
 
 # CARD DE RECEITAS
+
 card_receitas = tk.Frame(
     frame_cards,
     bg = "white",
-    padx = 15,
-    pady = 15
+    padx = 3,
+    pady = 10,
+    height = 65
 )
 
 card_receitas.grid(
     row = 0,
     column = 0,
-    padx = 5,
-    sticky = "ew"
+    padx = 3,
+    sticky = "nsew"
 )
+
+card_receitas.grid_propagate(False)
 
 
 # CARD DE DESPESAS
+
 card_despesas = tk.Frame(
     frame_cards,
     bg = "white",
-    padx = 15,
-    pady = 15
+    padx = 3,
+    pady = 10,
+    height = 65
 )
 
 card_despesas.grid(
     row = 0,
     column = 1,
-    padx = 5,
-    sticky = "ew"
+    padx = 3,
+    sticky = "nsew"
 )
+
+card_despesas.grid_propagate(False)
 
 
 # CARD DE SALDO
+
 card_saldo = tk.Frame(
     frame_cards,
     bg = "white",
-    padx = 15,
-    pady = 15
+    padx = 3,
+    pady = 10,
+    height = 65
 )
 
 card_saldo.grid(
     row = 0,
     column = 2,
-    padx = 5,
-    sticky = "ew"
+    padx = 3,
+    sticky = "nsew"
 )
+
+card_saldo.grid_propagate(False)
 
 
 # LABEL DE RECEITAS
 
-tk.Label(
+lbl_titulo_receitas = tk.Label(
     card_receitas,
     text = "RECEITAS",
-    font = ("Arial", 10, "bold"),
-    bg = "white",
-    fg = "#263B5E"
-).pack()
-
-lbl_receitas = tk.Label(
-    card_receitas,
-    text = "R$ 0,00",
-    font = ("Arial", 15, "bold"),
+    font = ("Arial", 9, "bold"),
     bg = "white",
     fg = "#198754"
 )
 
-lbl_receitas.pack(pady = 5)
+lbl_titulo_receitas.pack()
+
+lbl_receitas = tk.Label(
+    card_receitas,
+    text = "R$ 0.00",
+    font = ("Arial", 11, "bold"),
+    bg = "white",
+    fg = "#263B5E"
+)
+
+lbl_receitas.pack()
 
 
 # LABEL DE DESPESAS
 
-tk.Label(
+lbl_titulo_despesas = tk.Label(
     card_despesas,
     text = "DESPESAS",
-    font = ("Arial", 10, "bold"),
-    bg = "white",
-    fg = "#263B5E"
-).pack()
-
-lbl_despesas = tk.Label(
-    card_despesas,
-    text = "R$ 0,00",
-    font = ("Arial", 15, "bold"),
+    font = ("Arial", 9, "bold"),
     bg = "white",
     fg = "#DC3545"
 )
 
-lbl_despesas.pack(pady = 5)
+lbl_titulo_despesas.pack()
 
-
-# LABEL DE SALDO
-
-tk.Label(
-    card_saldo,
-    text = "SALDO",
-    font = ("Arial", 10, "bold"),
-    bg = "white",
-    fg = "#263B5E"
-).pack()
-
-lbl_saldo = tk.Label(
-    card_saldo,
-    text = "R$ 0,00",
-    font = ("Arial", 15, "bold"),
+lbl_despesas = tk.Label(
+    card_despesas,
+    text = "R$ 0.00",
+    font = ("Arial", 11, "bold"),
     bg = "white",
     fg = "#263B5E"
 )
 
-lbl_saldo.pack(pady = 5)
+lbl_despesas.pack()
 
-# ATT O RESUMO ABAIXO DA TABELA
+
+# LABEL DE SALDO
+
+lbl_titulo_saldo = tk.Label(
+    card_saldo,
+    text = "SALDO",
+    font = ("Arial", 9, "bold"),
+    bg = "white",
+    fg = "#263B5E"
+)
+
+lbl_titulo_saldo.pack()
+
+lbl_saldo = tk.Label(
+    card_saldo,
+    text = "R$ 0.00",
+    font = ("Arial", 11, "bold"),
+    bg = "white",
+    fg = "#263B5E"
+)
+
+lbl_saldo.pack()
+
+
+# ATUALIZAR RESUMO FINANCEIRO
 
 def atualizar_resumo():
 
@@ -488,7 +576,23 @@ def atualizar_resumo():
         text = f"R$ {saldo:.2f}"
     )
 
-# AJUSTAR TAMANHO DA TELA
+    # ALTERAR COR DO SALDO
+
+    if saldo > 0:
+        cor_saldo = "#198754"
+
+    elif saldo < 0:
+        cor_saldo = "#DC3545"
+
+    else:
+        cor_saldo = "#263B5E"
+
+    lbl_saldo.configure(
+        fg = cor_saldo
+    )
+
+
+# RESPONSIVIDADE
 
 def tamanho_tela(largura):
 
@@ -501,12 +605,14 @@ def tamanho_tela(largura):
     else:
         return "grande"
 
+
 def responsividade(event):
 
     if event.widget != aba:
         return
 
     tamanho = tamanho_tela(event.width)
+
 
     # AJUSTAR TITULO
 
@@ -519,6 +625,7 @@ def responsividade(event):
     else:
         titulo.configure(font = ("Arial", 18, "bold"))
 
+
     # AJUSTAR CAMPOS
 
     if tamanho == "pequena":
@@ -527,27 +634,32 @@ def responsividade(event):
     else:
         frame_campos.configure(padx = 20)
 
+
     # AJUSTAR RESUMO
 
     if tamanho == "pequena":
-        frame_cards.configure(padx = 10)
+        frame_cards.configure(padx = 5)
 
     else:
-        frame_cards.configure(padx = 25)
+        frame_cards.configure(padx = 15)
+
 
     # AJUSTAR TABELA
 
     if tamanho == "pequena":
+
         tabela.column("descricao", width = 100)
         tabela.column("valor", width = 70)
         tabela.column("tipo", width = 70)
 
     else:
+
         tabela.column("descricao", width = 200)
         tabela.column("valor", width = 150)
         tabela.column("tipo", width = 150)
 
-    # AJUSTAR FONTE TABELA
+
+    # AJUSTAR FONTE DA TABELA
 
     if tamanho == "pequena":
         estilo.configure("Treeview", font = ("Arial", 8))
@@ -555,34 +667,50 @@ def responsividade(event):
     else:
         estilo.configure("Treeview", font = ("Arial", 10))
 
-    # AJUSTAR FONTE DOS CABEÇALHOS
+
+    # AJUSTAR FONTE DOS CABECALHOS
 
     if tamanho == "pequena":
+
         estilo.configure(
             "Treeview.Heading",
             font = ("Arial", 8, "bold")
         )
 
     else:
+
         estilo.configure(
             "Treeview.Heading",
             font = ("Arial", 10, "bold")
         )
 
-    # AJUSTAR INFORMACOES ABAIXO DA TABELA
+
+    # AJUSTAR FONTES DOS CARDS
 
     if tamanho == "pequena":
-        lbl_receitas.configure(font = ("Arial", 8))
-        lbl_despesas.configure(font = ("Arial", 8))
-        lbl_saldo.configure(font = ("Arial", 10, "bold"))
+
+        lbl_titulo_receitas.configure(font = ("Arial", 7, "bold"))
+        lbl_titulo_despesas.configure(font = ("Arial", 7, "bold"))
+        lbl_titulo_saldo.configure(font = ("Arial", 7, "bold"))
+
+        lbl_receitas.configure(font = ("Arial", 7, "bold"))
+        lbl_despesas.configure(font = ("Arial", 7, "bold"))
+        lbl_saldo.configure(font = ("Arial", 7, "bold"))
 
     else:
-        lbl_receitas.configure(font = ("Arial", 10))
-        lbl_despesas.configure(font = ("Arial", 10))
-        lbl_saldo.configure(font = ("Arial", 12, "bold"))
+
+        lbl_titulo_receitas.configure(font = ("Arial", 9, "bold"))
+        lbl_titulo_despesas.configure(font = ("Arial", 9, "bold"))
+        lbl_titulo_saldo.configure(font = ("Arial", 9, "bold"))
+
+        lbl_receitas.configure(font = ("Arial", 11, "bold"))
+        lbl_despesas.configure(font = ("Arial", 11, "bold"))
+        lbl_saldo.configure(font = ("Arial", 11, "bold"))
+
+
+    # AJUSTAR BOTOES
 
     if tamanho == "pequena":
-        # TELA VERTICAL
 
         botao_adicionar.grid(
             row = 0, column = 0, sticky = "", pady = 3
@@ -596,20 +724,11 @@ def responsividade(event):
             row = 2, column = 0, sticky = "", pady = 3
         )
 
-        frame_botoes.columnconfigure(
-            0, weight = 1
-        )
-
-        frame_botoes.columnconfigure(
-            1, weight = 0
-        )
-
-        frame_botoes.columnconfigure(
-            2, weight = 0
-        )
+        frame_botoes.columnconfigure(0, weight = 1)
+        frame_botoes.columnconfigure(1, weight = 0)
+        frame_botoes.columnconfigure(2, weight = 0)
 
     else:
-        # TELA HORIZONTAL
 
         for coluna in range(3):
             frame_botoes.columnconfigure(coluna, weight = 1)
@@ -626,5 +745,17 @@ def responsividade(event):
             row = 0, column = 2, sticky = "ew", padx = 5
         )
 
+
+# VINCULAR RESPONSIVIDADE
+
 aba.bind("<Configure>", responsividade)
+
+
+# INICIALIZAR RESUMO
+
+atualizar_resumo()
+
+
+# EXECUTAR PROGRAMA
+
 aba.mainloop()

@@ -1,3 +1,5 @@
+import json
+
 class Transacao:
 
     def __init__(self, descricao, valor, tipo):

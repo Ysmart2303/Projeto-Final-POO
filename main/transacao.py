@@ -33,6 +33,43 @@ class GerenciadorFinanceiro:
     def __init__(self):
         self.transacoes = []
 
+    def salvar_transacoes(self):
+
+        dados = []
+
+        for transacao in self.transacoes:
+
+            dados.append({
+                "descricao": transacao.get_descricao(),
+                "valor": transacao.get_valor(),
+                "tipo": transacao.get_tipo()
+            })
+
+        with open("transacoes.json", "w", encoding = "utf-8") as arquivo:
+            json.dump(dados, arquivo, indent = 4, ensure_ascii = False)
+
+
+    def carregar_transacoes(self):
+
+        try:
+
+            with open("transacoes.json", "r", encoding = "utf-8") as arquivo:
+
+                dados = json.load(arquivo)
+
+            for item in dados:
+
+                transacao = Transacao(
+                    item["descricao"],
+                    item["valor"],
+                    item["tipo"]
+                )
+
+                self.adicionar_transacao(transacao)
+
+        except FileNotFoundError:
+            print("Arquivo de transações não encontrado.")
+
     def adicionar_transacao(self, transacao):
         self.transacoes.append(transacao)
 

@@ -1,0 +1,12 @@
+[
+    {
+        "descricao": "Pé de meia",
+        "valor": 88.0,
+        "tipo": "Receita"
+    },
+    {
+        "descricao": "teste",
+        "valor": 50.0,
+        "tipo": "Despesa"
+    }
+]

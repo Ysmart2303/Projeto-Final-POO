@@ -52,6 +52,7 @@ def adicionar_transacao():
     # CRIAR E ADICIONAR TRANSACAO
     nova_transacao = tsc.Transacao(descricao, valor, tipo)
     gerenciador.adicionar_transacao(nova_transacao)
+    gerenciador.salvar_transacoes()
 
     atualizar_tela()
     atualizar_resumo()
@@ -88,12 +89,22 @@ def alterar_valor():
         ):
 
             # SOLICITAR NOVO VALOR
-            novo_valor = simpledialog.askfloat(
+            novo_valor = simpledialog.askstring(
                 "Alterar valor",
                 "Digite o novo valor:"
             )
 
             if novo_valor is None:
+                return
+
+            try:
+                novo_valor = float(novo_valor.replace(",", "."))
+
+            except ValueError:
+                messagebox.showerror(
+                    "Erro",
+                    "Digite um valor numérico válido!"
+                )
                 return
 
             if novo_valor <= 0:
@@ -104,6 +115,7 @@ def alterar_valor():
                 return
 
             transacao.alterar_valor(novo_valor)
+            gerenciador.salvar_transacoes()
             break
 
     atualizar_tela()
@@ -137,6 +149,7 @@ def excluir_transacao():
         ):
 
             gerenciador.excluir_transacao(transacao)
+            gerenciador.salvar_transacoes()
             break
 
     # ATUALIZAR INTERFACE
@@ -747,15 +760,17 @@ def responsividade(event):
 
 
 # VINCULAR RESPONSIVIDADE
-
 aba.bind("<Configure>", responsividade)
 
 
-# INICIALIZAR RESUMO
+# CARREGAR TRANSACOES SALVAS
+gerenciador.carregar_transacoes()
 
+
+# ATUALIZAR INTERFACE
+atualizar_tela()
 atualizar_resumo()
 
 
 # EXECUTAR PROGRAMA
-
 aba.mainloop()

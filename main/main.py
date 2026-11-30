@@ -124,6 +124,7 @@ def alterar_valor():
 
 # EXCLUIR TRANSACAO
 
+
 def excluir_transacao():
 
     selecao = tabela.selection()
@@ -135,11 +136,17 @@ def excluir_transacao():
         )
         return
 
-    # RECUPERAR DADOS DA LINHA
     dados = tabela.item(selecao[0])
     valores = dados["values"]
 
-    # ENCONTRAR E EXCLUIR A TRANSACAO
+    confirmar = messagebox.askyesno(
+        "Confirmar exclusão",
+        f"Tem certeza que deseja excluir a transação '{valores[0]}'?"
+    )
+
+    if confirmar == False:
+        return
+
     for transacao in gerenciador.transacoes:
 
         if (
@@ -152,9 +159,9 @@ def excluir_transacao():
             gerenciador.salvar_transacoes()
             break
 
-    # ATUALIZAR INTERFACE
     atualizar_tela()
     atualizar_resumo()
+
 
 
 # ESTILO DA TABELA

@@ -1,12 +1,1 @@
-[
-    {
-        "descricao": "Almoço",
-        "valor": "vinte e cinco",
-        "tipo": "saida"
-    },
-    {
-        "descricao": "Salário",
-        "valor": 1500,
-        "tipo": "entrada"
-    }
-]
+[]

@@ -1,4 +1,6 @@
+
 import json
+
 
 class Transacao:
 
@@ -45,23 +47,24 @@ class GerenciadorFinanceiro:
                 "tipo": transacao.get_tipo()
             })
 
-        with open("transacoes.json", "w", encoding = "utf-8") as arquivo:
-            json.dump(dados, arquivo, indent = 4, ensure_ascii = False)
+        try:
+            with open("transacoes.json", "w", encoding="utf-8") as arquivo:
+                json.dump(dados, arquivo, indent=4, ensure_ascii=False)
 
+        except OSError:
+            print("Erro ao salvar as transações.")
 
     def carregar_transacoes(self):
 
         self.transacoes = []
 
         try:
-
-            with open("transacoes.json", "r", encoding = "utf-8") as arquivo:
+            with open("transacoes.json", "r", encoding="utf-8") as arquivo:
                 dados = json.load(arquivo)
 
             for item in dados:
 
                 try:
-
                     valor = float(item["valor"])
 
                     transacao = Transacao(
@@ -85,7 +88,7 @@ class GerenciadorFinanceiro:
 
         except json.JSONDecodeError:
             print("O arquivo JSON está vazio ou inválido.")
-            self.transacoes = []   
+            self.transacoes = []
 
     def adicionar_transacao(self, transacao):
         self.transacoes.append(transacao)

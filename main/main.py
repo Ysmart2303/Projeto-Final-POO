@@ -1,167 +1,20 @@
 
 import tkinter as tk
 from tkinter import ttk
-from tkinter import messagebox
-from tkinter import simpledialog
+
+import funcoes as fn
 import transacao as tsc
 
 aba = tk.Tk()
 aba.title("Gerenciador Financeiro")
 aba.geometry("600x500")
 aba.minsize(360, 250)
-aba.configure(bg = "#F0F2F5")
+aba.configure(bg = "#112645")
 
 
 # CRIACAO DO GERENCIADOR
 
 gerenciador = tsc.GerenciadorFinanceiro()
-
-
-# ADICIONAR TRANSACAO
-
-def adicionar_transacao():
-
-    # ATRIBUICAO DOS VALORES
-    descricao = entrada_descricao.get()
-    valor = entrada_valor.get()
-    tipo = combo_tipo.get()
-
-    if not descricao or not valor or not tipo:
-        messagebox.showerror(
-            "Erro na criação de cadastro",
-            "Preencha todos os campos!"
-        )
-        return
-
-    try:
-        valor = float(valor.replace(",", "."))
-    except ValueError:
-        messagebox.showerror(
-            "Erro",
-            "Digite um valor numérico válido!"
-        )
-        return
-
-    if valor <= 0:
-        messagebox.showerror(
-            "Erro",
-            "O valor deve ser maior que zero!"
-        )
-        return
-
-    # CRIAR E ADICIONAR TRANSACAO
-    nova_transacao = tsc.Transacao(descricao, valor, tipo)
-    gerenciador.adicionar_transacao(nova_transacao)
-    gerenciador.salvar_transacoes()
-
-    atualizar_tela()
-    atualizar_resumo()
-
-    # LIMPAR CAMPOS
-    entrada_descricao.delete(0, tk.END)
-    entrada_valor.delete(0, tk.END)
-    combo_tipo.set("")
-
-
-# ALTERAR TRANSACAO
-
-def alterar_valor():
-
-    selecao = tabela.selection()
-
-    if not selecao:
-        messagebox.showwarning(
-            "Aviso",
-            "Selecione uma transação para alterar!"
-        )
-        return
-
-    # RECUPERAR DADOS DA LINHA
-    dados = tabela.item(selecao[0])
-    valores = dados["values"]
-
-    for transacao in gerenciador.transacoes:
-
-        if (
-            transacao.get_descricao() == valores[0]
-            and transacao.get_valor() == float(valores[1])
-            and transacao.get_tipo() == valores[2]
-        ):
-
-            # SOLICITAR NOVO VALOR
-            novo_valor = simpledialog.askstring(
-                "Alterar valor",
-                "Digite o novo valor:"
-            )
-
-            if novo_valor is None:
-                return
-
-            try:
-                novo_valor = float(novo_valor.replace(",", "."))
-
-            except ValueError:
-                messagebox.showerror(
-                    "Erro",
-                    "Digite um valor numérico válido!"
-                )
-                return
-
-            if novo_valor <= 0:
-                messagebox.showerror(
-                    "Erro",
-                    "O valor deve ser maior que zero!"
-                )
-                return
-
-            transacao.alterar_valor(novo_valor)
-            gerenciador.salvar_transacoes()
-            break
-
-    atualizar_tela()
-    atualizar_resumo()
-
-
-# EXCLUIR TRANSACAO
-
-
-def excluir_transacao():
-
-    selecao = tabela.selection()
-
-    if not selecao:
-        messagebox.showwarning(
-            "Aviso",
-            "Selecione uma transação para excluir!"
-        )
-        return
-
-    dados = tabela.item(selecao[0])
-    valores = dados["values"]
-
-    confirmar = messagebox.askyesno(
-        "Confirmar exclusão",
-        f"Tem certeza que deseja excluir a transação '{valores[0]}'?"
-    )
-
-    if confirmar == False:
-        return
-
-    for transacao in gerenciador.transacoes:
-
-        if (
-            transacao.get_descricao() == valores[0]
-            and transacao.get_valor() == float(valores[1])
-            and transacao.get_tipo() == valores[2]
-        ):
-
-            gerenciador.excluir_transacao(transacao)
-            gerenciador.salvar_transacoes()
-            break
-
-    atualizar_tela()
-    atualizar_resumo()
-
 
 
 # ESTILO DA TABELA
@@ -172,7 +25,7 @@ estilo.theme_use("clam")
 estilo.configure(
     "Treeview.Heading",
     font = ("Arial", 10, "bold"),
-    background = "#263B5E",
+    background = "#112645",
     foreground = "white"
 )
 
@@ -189,8 +42,8 @@ titulo = tk.Label(
     aba,
     text = "GERENCIADOR FINANCEIRO",
     font = ("Arial", 18, "bold"),
-    bg = "#F0F2F5",
-    fg = "#263B5E"
+    bg = "#112645",
+    fg = "#f0f2f5"
 )
 
 titulo.pack(pady = 5)
@@ -200,7 +53,7 @@ titulo.pack(pady = 5)
 
 frame_campos = tk.Frame(
     aba,
-    bg = "white",
+    bg = "#435063",
     padx = 20,
     pady = 12
 )
@@ -214,7 +67,8 @@ tk.Label(
     frame_campos,
     text = "Descrição:",
     font = ("Arial", 10, "bold"),
-    bg = "white"
+    bg = "#435063",
+    fg = "white"
 ).pack(anchor = "w")
 
 entrada_descricao = tk.Entry(
@@ -232,7 +86,8 @@ tk.Label(
     frame_campos,
     text = "Valor (R$):",
     font = ("Arial", 10, "bold"),
-    bg = "white"
+    bg = "#435063",
+    fg = "white"
 ).pack(anchor = "w")
 
 entrada_valor = tk.Entry(
@@ -250,7 +105,8 @@ tk.Label(
     frame_campos,
     text = "Tipo:",
     font = ("Arial", 10, "bold"),
-    bg = "white"
+    bg = "#435063",
+    fg = "white"
 ).pack(anchor = "w")
 
 combo_tipo = ttk.Combobox(
@@ -270,7 +126,7 @@ combo_tipo.pack(
 
 frame_botoes = tk.Frame(
     aba,
-    bg = "#F0F2F5"
+    bg = "#112645",
 )
 
 frame_botoes.pack(
@@ -290,7 +146,7 @@ botao_adicionar = tk.Button(
     bg = "#198754",
     fg = "white",
     font = ("Arial", 9, "bold"),
-    command = adicionar_transacao
+    command = None
 )
 
 botao_adicionar.grid(
@@ -304,7 +160,7 @@ botao_alterar = tk.Button(
     bg = "#E0A800",
     fg = "black",
     font = ("Arial", 9, "bold"),
-    command = alterar_valor
+    command = None
 )
 
 botao_alterar.grid(
@@ -318,7 +174,7 @@ botao_excluir = tk.Button(
     bg = "#DC3545",
     fg = "white",
     font = ("Arial", 9, "bold"),
-    command = excluir_transacao
+    command = None
 )
 
 botao_excluir.grid(
@@ -382,40 +238,6 @@ scroll.pack(
 )
 
 
-# AJUSTAR ALTURA DA TABELA
-
-def ajustar_altura_tabela():
-
-    quantidade = len(gerenciador.transacoes)
-
-    altura_maxima = 5
-
-    nova_altura = min(max(quantidade, 1), altura_maxima)
-
-    tabela.configure(height = nova_altura)
-
-
-# ATUALIZAR TABELA
-
-def atualizar_tela():
-
-    tabela.delete(*tabela.get_children())
-
-    for transacao in gerenciador.transacoes:
-
-        descricao = transacao.get_descricao()
-        valor = transacao.get_valor()
-        tipo = transacao.get_tipo()
-
-        tabela.insert(
-            "",
-            "end",
-            values = (descricao, valor, tipo)
-        )
-
-    ajustar_altura_tabela()
-
-
 # ROLAGEM DA TABELA PELO MOUSE
 
 def rolar_tabela(event):
@@ -434,7 +256,7 @@ tabela.bind("<MouseWheel>", rolar_tabela)
 
 frame_cards = tk.Frame(
     aba,
-    bg = "#F0F2F5"
+    bg = "#112645"
 )
 
 frame_cards.pack(
@@ -451,7 +273,7 @@ for coluna in range(3):
 
 card_receitas = tk.Frame(
     frame_cards,
-    bg = "white",
+    bg = "#9A9EA5",
     padx = 3,
     pady = 10,
     height = 65
@@ -471,7 +293,7 @@ card_receitas.grid_propagate(False)
 
 card_despesas = tk.Frame(
     frame_cards,
-    bg = "white",
+    bg = "#9A9EA5",
     padx = 3,
     pady = 10,
     height = 65
@@ -491,7 +313,7 @@ card_despesas.grid_propagate(False)
 
 card_saldo = tk.Frame(
     frame_cards,
-    bg = "white",
+    bg = "#9A9EA5",
     padx = 3,
     pady = 10,
     height = 65
@@ -513,7 +335,7 @@ lbl_titulo_receitas = tk.Label(
     card_receitas,
     text = "RECEITAS",
     font = ("Arial", 9, "bold"),
-    bg = "white",
+    bg = "#9A9EA5",
     fg = "#198754"
 )
 
@@ -523,7 +345,7 @@ lbl_receitas = tk.Label(
     card_receitas,
     text = "R$ 0.00",
     font = ("Arial", 11, "bold"),
-    bg = "white",
+    bg = "#9A9EA5",
     fg = "#263B5E"
 )
 
@@ -536,7 +358,7 @@ lbl_titulo_despesas = tk.Label(
     card_despesas,
     text = "DESPESAS",
     font = ("Arial", 9, "bold"),
-    bg = "white",
+    bg = "#9A9EA5",
     fg = "#DC3545"
 )
 
@@ -546,7 +368,7 @@ lbl_despesas = tk.Label(
     card_despesas,
     text = "R$ 0.00",
     font = ("Arial", 11, "bold"),
-    bg = "white",
+    bg = "#9A9EA5",
     fg = "#263B5E"
 )
 
@@ -559,7 +381,7 @@ lbl_titulo_saldo = tk.Label(
     card_saldo,
     text = "SALDO",
     font = ("Arial", 9, "bold"),
-    bg = "white",
+    bg = "#9A9EA5",
     fg = "#263B5E"
 )
 
@@ -569,47 +391,28 @@ lbl_saldo = tk.Label(
     card_saldo,
     text = "R$ 0.00",
     font = ("Arial", 11, "bold"),
-    bg = "white",
+    bg = "#9A9EA5",
     fg = "#263B5E"
 )
 
 lbl_saldo.pack()
 
 
-# ATUALIZAR RESUMO FINANCEIRO
+# VINCULAR OPERACOES DA INTERFACE
+controlador = fn.ControladorFinanceiro(
+    gerenciador,
+    entrada_descricao,
+    entrada_valor,
+    combo_tipo,
+    tabela,
+    lbl_receitas,
+    lbl_despesas,
+    lbl_saldo
+)
 
-def atualizar_resumo():
-
-    receitas = gerenciador.calcular_receitas()
-    despesas = gerenciador.calcular_despesas()
-    saldo = gerenciador.calcular_saldo()
-
-    lbl_receitas.configure(
-        text = f"R$ {receitas:.2f}"
-    )
-
-    lbl_despesas.configure(
-        text = f"R$ {despesas:.2f}"
-    )
-
-    lbl_saldo.configure(
-        text = f"R$ {saldo:.2f}"
-    )
-
-    # ALTERAR COR DO SALDO
-
-    if saldo > 0:
-        cor_saldo = "#198754"
-
-    elif saldo < 0:
-        cor_saldo = "#DC3545"
-
-    else:
-        cor_saldo = "#263B5E"
-
-    lbl_saldo.configure(
-        fg = cor_saldo
-    )
+botao_adicionar.configure(command=controlador.adicionar_transacao)
+botao_alterar.configure(command=controlador.alterar_valor)
+botao_excluir.configure(command=controlador.excluir_transacao)
 
 
 # RESPONSIVIDADE
@@ -775,8 +578,8 @@ gerenciador.carregar_transacoes()
 
 
 # ATUALIZAR INTERFACE
-atualizar_tela()
-atualizar_resumo()
+controlador.atualizar_tela()
+controlador.atualizar_resumo()
 
 
 # EXECUTAR PROGRAMA
